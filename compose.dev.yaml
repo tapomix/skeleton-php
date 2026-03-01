@@ -1,0 +1,25 @@
+services:
+  php:
+    environment:
+      XDEBUG_CONFIG: "idekey=${XDEBUG_IDEKEY} client_port=${XDEBUG_PORT}" # overwrite php.ini values
+    volumes:
+      - ./:/app # only /app in Symfony/Laravel project
+      - ~/.composer:/usr/local/share/composer # share composer cache + auth.json
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    tty: true
+    networks:
+      - app-net
+      - dev-net
+      - traefik-net
+
+  pgsql:
+    networks:
+      - app-net
+      - dev-net
+
+networks:
+  # dev tools (adminer, mailpit, ...)
+  dev-net:
+    external: true
+    name: ${DEV_NET}

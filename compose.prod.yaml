@@ -1,0 +1,24 @@
+services:
+  php:
+    build:
+      secrets:
+        - composer-auth
+    restart: unless-stopped
+    depends_on:
+      pgsql:
+        condition: service_healthy
+    volumes:
+      - .storage:/storage
+
+  pgsql:
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${DB_USER}", "-d", "${DB_NAME}"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+secrets:
+  composer-auth:
+    file: .docker/.composer-auth.json

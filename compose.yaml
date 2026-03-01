@@ -1,0 +1,60 @@
+# * use /.env for variable interpolation
+services:
+  php:
+    container_name: ${CONTAINER_NAME}-php
+    image: ${CONTAINER_NAME}-php:${APP_ENV}
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
+      target: fkphp_${APP_ENV}
+      args:
+        UID: ${USER_ID}
+        GID: ${GROUP_ID}
+        NODE_VERSION: ${NODE_VERSION}
+        PHP_VERSION: ${PHP_VERSION}
+    user: ${USER_ID}:${GROUP_ID}
+    security_opt:
+      - no-new-privileges=true
+    environment:
+      SERVER_NAME: :80 # disable https for traefik > container
+      TZ: ${TZ}
+    networks:
+      - app-net
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${CONTAINER_NAME}-https.rule=Host(`${TRAEFIK_HOST}`)"
+      - "traefik.http.routers.${CONTAINER_NAME}-https.entrypoints=websecure"
+      - "traefik.http.services.${CONTAINER_NAME}.loadbalancer.server.port=${TRAEFIK_PORT}"
+
+  pgsql:
+    image: library/postgres:${DB_VERSION}-alpine
+    container_name: ${CONTAINER_NAME}-pgsql
+    read_only: true
+    security_opt:
+      - no-new-privileges=true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev
+      - /run/postgresql:noexec,nosuid,nodev,uid=70,gid=70
+    environment:
+      TZ: ${TZ}
+      PGTZ: ${TZ}
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: "${DB_PASS}"
+      PGDATA: /var/lib/postgresql/${DB_VERSION}/docker # force versionned path for all versions (since 18)
+    volumes:
+      - .docker/db/data:/var/lib/postgresql:rw
+      - .docker/db/sql:/sql:rw # need to be writable to store backups
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    internal: true
+    name: ${APP_NET}
+  traefik-net:
+    external: true
+    name: ${TRAEFIK_NET}
