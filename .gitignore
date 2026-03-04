@@ -1,0 +1,43 @@
+# > ide <
+/.idea/
+/.vscode/
+
+# > castor <
+/.castor/.env.castor
+/.castor/vendor/
+.castor.stub.php
+
+# > claude <
+/.claude/settings.local.json
+/.claude/plans/
+/.claude/worktrees/
+/CLAUDE.local.md
+
+# > docker <
+
+# >> compose override <<
+/compose.override.yaml
+
+# >> php ini overrides <<
+/.docker/php/30-*-custom.ini
+
+# >> composer auth (secret) <<
+/.docker/.composer-auth.json
+
+# >> db volumes <<
+/.docker/db/data/
+/.docker/db/sql/*
+!/.docker/db/sql/.gitkeep
+
+# >> storage volumes <<
+/.storage/*
+!/.storage/.gitkeep
+
+# > local env <
+# ! never commit
+/.env
+
+# > misc <
+*.drawio
+*.patch
+/TODO.md
