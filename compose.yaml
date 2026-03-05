@@ -28,7 +28,7 @@ services:
       - "traefik.http.services.${CONTAINER_NAME}.loadbalancer.server.port=${TRAEFIK_PORT}"
 
   pgsql:
-    image: library/postgres:${DB_VERSION}-alpine
+    image: library/postgres:${PG_VERSION}-alpine
     container_name: ${CONTAINER_NAME}-pgsql
     read_only: true
     security_opt:
@@ -44,7 +44,7 @@ services:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: "${DB_PASS}"
-      PGDATA: /var/lib/postgresql/${DB_VERSION}/docker # force versionned path for all versions (since 18)
+      PGDATA: /var/lib/postgresql/${PG_VERSION}/docker # force versionned path for all versions (since 18)
     volumes:
       - .docker/db/data:/var/lib/postgresql:rw
       - .docker/db/sql:/sql:rw # need to be writable to store backups
