@@ -47,7 +47,7 @@ services:
       PGDATA: /var/lib/postgresql/${PG_VERSION}/docker # force versionned path for all versions (since 18)
     volumes:
       - .docker/db/data:/var/lib/postgresql:rw
-      - .docker/db/sql:/sql:rw # need to be writable to store backups
+      - .docker/db/dump:/sql:rw # need to be writable to store backups
     networks:
       - app-net
 

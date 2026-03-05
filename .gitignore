@@ -26,8 +26,8 @@
 
 # >> db volumes <<
 /.docker/db/data/
-/.docker/db/sql/*
-!/.docker/db/sql/.gitkeep
+/.docker/db/dump/*
+!/.docker/db/dump/.gitkeep
 
 # >> storage volumes <<
 /.storage/*
