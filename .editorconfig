@@ -24,10 +24,12 @@ trim_trailing_whitespace = false
 [*.neon]
 indent_size = 2
 
-[*.twig] # symfony
+# > symfony <
+[*.twig]
 insert_final_newline = false
 
-[*.blade.php] # laravel
+# > laravel <
+[*.blade.php]
 insert_final_newline = false
 
 [COMMIT_EDITMSG]
