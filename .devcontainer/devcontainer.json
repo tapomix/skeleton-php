@@ -1,0 +1,51 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/docker-existing-docker-compose
+{
+	"name": "Dev", // TODO: replace with project name
+
+	"dockerComposeFile": [
+		"../compose.yaml",
+		"../compose.dev.yaml",
+		"../compose.override.yaml"
+	],
+
+	"service": "php",
+
+	"workspaceFolder": "/app", // "/app/code"
+
+	// Configure tool-specific properties.
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "bash",
+				"php.validate.executablePath": "/usr/local/bin/php"
+			},
+			"extensions": [
+				// git
+				"mhutchie.git-graph",
+				// coding style
+				"oderwat.indent-rainbow",
+				"editorconfig.editorconfig",
+				// markdown
+				"davidanson.vscode-markdownlint",
+				// common php
+				"xdebug.php-debug",
+				"bmewburn.vscode-intelephense-client",
+				"mehedidracula.php-namespace-resolver"
+
+				// symfony
+				// "thenouillet.symfony-vscode",
+				// "mblode.twig-language-2"
+
+				// laravel
+				// "laravel.vscode-laravel",
+				// "onecentlin.laravel-blade",
+				// "amiralizadeh9480.laravel-extra-intellisense",
+				// "codingyu.laravel-goto-view",
+				// "onecentlin.laravel5-snippets",
+				// "amirmarmul.laravel-blade-vscode",
+				// "shufo.vscode-blade-formatter"
+			]
+		}
+	}
+}
