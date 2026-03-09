@@ -1,0 +1,55 @@
+# unique ignore file at root context
+
+# misc
+**/*.cache
+**/*.dist
+**/*.dist.*
+**/*.log
+**/*.md
+
+# docker
+.docker/
+!.docker/php/
+!.docker/node/
+
+# dev
+.castor/
+.claude/
+.devcontainer/
+
+# ide
+.editorconfig
+.idea/
+.vscode/
+
+# git
+.git/
+.gitattributes
+.gitignore
+.gitmodules
+
+# storage
+.storage/
+
+# code
+## envs
+code/.env.local
+code/.env.*.local
+!code/.env.prod.local
+code/.env.local.php
+
+## qa
+code/.php-cs-fixer.php
+code/.twig-cs-fixer.php
+code/mago.toml
+code/phpstan.neon
+code/pint.json
+code/rector.php
+
+## build + deps + tests
+code/assets/vendor/
+code/public/bundles/
+code/node_modules/
+code/tests/
+code/var/
+code/vendor/
