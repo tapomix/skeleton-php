@@ -1,6 +1,7 @@
 ---
 name: commit-message
 description: Use when writing or reviewing git commit messages for this project. Provides available scopes, format rules, and examples.
+disable-model-invocation: true
 ---
 
 # Git Commit Messages

@@ -1,6 +1,7 @@
 ---
 name: php-coding
 description: Use when writing, reviewing, or refactoring PHP code. Provides concrete examples for strict types, PHP 8+ features, guard clauses, DTOs, immutability, dependency injection, and security patterns.
+user-invocable: false
 ---
 
 # PHP Coding Patterns

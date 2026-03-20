@@ -2,6 +2,7 @@
 ---
 name: doc-writer
 description: Generate documentation (README, CHANGELOG) following best practices
+disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch
 ---
 
@@ -129,36 +130,7 @@ Follow **Keep a Changelog** format + **Semantic Versioning**.
 
 ### File Structure
 
-```markdown
-<!-- markdownlint-disable MD024 -->
-# Changelog
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
----
-
-## [Unreleased]
-
-### Added
-- New feature description
-
-## [1.0.0] - 2024-01-15
-
-### Added
-- Initial release features
-
-### Changed
-- Modified behaviors
-
-### Fixed
-- Bug fixes
-
-[Unreleased]: https://github.com/user/repo/compare/1.0.0...HEAD
-[1.0.0]: https://github.com/user/repo/releases/tag/1.0.0
-```
+Use [templates/changelog.md](templates/changelog.md) as the base structure.
 
 ### Change Types
 
