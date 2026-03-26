@@ -246,6 +246,7 @@ This skeleton ships with rules and skills for [Claude Code](https://claude.ai/co
 | `php-coding` | Writing or reviewing PHP code |
 | `symfony-coding` | Working on a Symfony project |
 | `laravel-coding` | Working on a Laravel project |
+| `setup-infra` | Initializing a new project from the template |
 | `commit-message` | `/commit-message` — writing git commits |
 | `doc-writer` | `/doc-writer` — generating README or CHANGELOG |
 

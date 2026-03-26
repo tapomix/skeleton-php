@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [0.1.1] - 2026-03-26
+
+### Added
+
+- Claude Code skill `setup-infra` — full guided setup for new projects
+
 ## [0.1.0] - 2026-03-26
 
 ### Added
@@ -20,6 +26,7 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+[0.1.1]: https://github.com/tapomix/skeleton-php/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/tapomix/skeleton-php/releases/tag/0.1.0
 
 ---
