@@ -18,6 +18,7 @@ return [
     '.claude/skills/doc-writer/',
     '.claude/skills/laravel-coding/',
     '.claude/skills/php-coding/',
+    '.claude/skills/setup-infra/',
     '.claude/skills/symfony-coding/',
 
     '.devcontainer/devcontainer.json',
