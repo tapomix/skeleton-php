@@ -8,10 +8,17 @@ return [
     '.castor/castor.composer.lock',
     '.castor/git-frozen-sync.php',
 
-    '.claude/skills/commit-message/',
-    '.claude/skills/doc-writer/',
     '.claude/rules/documentation.md',
     '.claude/rules/language.md',
+    '.claude/rules/php-design.md',
+    '.claude/rules/php-security.md',
+    '.claude/rules/php-standards.md',
+
+    '.claude/skills/commit-message/',
+    '.claude/skills/doc-writer/',
+    '.claude/skills/laravel-coding/',
+    '.claude/skills/php-coding/',
+    '.claude/skills/symfony-coding/',
 
     '.devcontainer/devcontainer.json',
 
