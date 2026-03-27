@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "tapomix/castor-tasks",
-            "version": "0.3.2",
+            "version": "0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tapomix/castor-tasks.git",
-                "reference": "10813911f51fb026ae90dc3b0d11afab3f7fcc64"
+                "reference": "fdcb64e8d2032d80d0f0835f7e4e625a1e79acb3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tapomix/castor-tasks/zipball/10813911f51fb026ae90dc3b0d11afab3f7fcc64",
-                "reference": "10813911f51fb026ae90dc3b0d11afab3f7fcc64",
+                "url": "https://api.github.com/repos/tapomix/castor-tasks/zipball/fdcb64e8d2032d80d0f0835f7e4e625a1e79acb3",
+                "reference": "fdcb64e8d2032d80d0f0835f7e4e625a1e79acb3",
                 "shasum": ""
             },
             "require": {
@@ -63,10 +63,10 @@
                 "vps"
             ],
             "support": {
-                "source": "https://github.com/tapomix/castor-tasks/tree/0.3.2",
+                "source": "https://github.com/tapomix/castor-tasks/tree/0.3.3",
                 "issues": "https://github.com/tapomix/castor-tasks/issues"
             },
-            "time": "2026-03-27T01:53:29+00:00"
+            "time": "2026-03-27T17:07:40+00:00"
         }
     ],
     "packages-dev": [],
