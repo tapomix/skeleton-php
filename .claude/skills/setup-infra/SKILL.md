@@ -150,31 +150,15 @@ echo "# <CONTAINER_NAME>" > README.md
 echo "# Changelog" > CHANGELOG.md
 ```
 
-No commit here — this will be included in the Final commit.
-
 ### Step 7 — Install Castor tasks
 
 ```bash
 castor castor:composer update
 ```
 
-### Step 8 — Code submodule
+### Commit 1 — Init commit (git reset only)
 
-```bash
-git submodule add <code-repo-url> code
-git submodule update --init --recursive
-```
-
-### Step 9 — Framework install (Castor task)
-
-Run the appropriate Castor task for the chosen framework. If the task name is unknown, run `castor list` to find it and pick the relevant install/setup task.
-
-Example patterns to look for:
-- `app:install`, `app:setup`, `laravel:install`, `symfony:install`
-
-### Final commit (git reset only)
-
-Once all steps are done, create the initial commit that captures the clean project state:
+Capture the clean project state before adding the code submodule:
 
 ```bash
 git add -A
@@ -183,10 +167,55 @@ git commit -m "Init commit from skeleton-php template"
 
 Skip if git was **kept** or **skipped** in Step 1.
 
+### Step 8 — Code submodule
+
+```bash
+git submodule add <code-repo-url> code
+git submodule update --init --recursive
+```
+
+### Commit 2 — Submodule (git reset only)
+
+```bash
+git commit -m "[chore] create code submodule"
+```
+
+Skip if the code repo URL was not available (note it as a pending TODO instead).
+
+### Step 9 — Framework install (Castor task)
+
+**Prerequisites:** the Docker containers must be running (`castor start`).
+
+Before running, ask the user two questions (group them in one message):
+
+1. **Install type** — minimal (skeleton only, ideal for APIs) or full (`--full`, adds Twig, Doctrine, Security, Profiler for Symfony)?
+2. **Framework version** — search the web for the latest stable version to suggest as default (e.g. `site:symfony.com/releases` or `packagist.org/packages/symfony/symfony`). Present it as the default, let the user override.
+
+Then run the appropriate task:
+
+- **Symfony** → `castor symfony:install [--full] [--symfony-version='^X.Y']`
+- **Laravel** → `castor laravel:install [--full] [--laravel-version='^X.Y']`
+
+Example:
+```bash
+castor symfony:install --full --symfony-version='^7.2'
+```
+
+### Final commit (git reset only)
+
+If the framework install added or modified files, create a final commit:
+
+```bash
+git add -A
+git commit -m "[chore] install <framework>"  # e.g. [chore] install symfony
+```
+
+Skip if git was **kept** or **skipped** in Step 1, or if the framework install produced no changes.
+
 ---
 
 ## Notes
 
-- If the code repo URL is not available yet, skip step 6 and note it as a pending TODO.
+- If the code repo URL is not available yet, skip step 8 and note it as a pending TODO.
 - If `castor` is not installed, suggest: `curl -LSs https://castor.jolicode.com/install.sh | bash`
-- After step 7, if Traefik is running, the app should be accessible at the configured `TRAEFIK_HOST`.
+- After step 9, if Traefik is running, the app should be accessible at the configured `TRAEFIK_HOST`.
