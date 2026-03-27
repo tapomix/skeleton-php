@@ -8,6 +8,7 @@ return [
     '.castor/castor.composer.lock',
     '.castor/git-frozen-sync.php',
 
+    '.claude/rules/collaboration.md',
     '.claude/rules/documentation.md',
     '.claude/rules/language.md',
     '.claude/rules/php-design.md',
