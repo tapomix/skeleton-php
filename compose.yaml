@@ -35,6 +35,12 @@ services:
       - no-new-privileges=true
     cap_drop:
       - ALL
+    cap_add:
+      - CHOWN        # change ownership of data directory files
+      - DAC_OVERRIDE # access files despite restrictive permissions
+      - FOWNER       # manage file permissions regardless of ownership
+      - SETGID       # switch to the postgres group
+      - SETUID       # switch from root to the postgres user
     tmpfs:
       - /tmp:noexec,nosuid,nodev
       - /run/postgresql:noexec,nosuid,nodev,uid=70,gid=70
