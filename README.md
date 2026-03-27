@@ -238,6 +238,7 @@ This skeleton ships with rules and skills for [Claude Code](https://claude.ai/co
 | `php-design.md` | SOLID, KISS, DRY, guard clauses, DTOs |
 | `php-security.md` | SQL injection, XSS, passwords, file uploads, logging |
 | `documentation.md` | Use Context7 for library docs lookups |
+| `collaboration.md` | Sparring partner posture, intellectual honesty |
 
 **Skills** (`.claude/skills/`) — loaded automatically when relevant:
 
