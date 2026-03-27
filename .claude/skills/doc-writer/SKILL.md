@@ -170,6 +170,7 @@ Follow **Semantic Versioning** `MAJOR.MINOR.PATCH`:
 - Write for humans, not machines (avoid commit dumps)
 - Make versions and sections linkable
 - Group identical change types together
+- **Keep entries short** — one line per change, no explanatory prose. Bad: `Add collaboration rule to enforce a sparring partner posture and intellectual honesty when working with Claude`. Good: `Claude Code rule \`collaboration.md\` — sparring partner posture`
 
 ---
 
